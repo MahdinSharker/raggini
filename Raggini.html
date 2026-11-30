@@ -1,22 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100817">
+
 <title>For My Pagli ❤️</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --pink: #ff78b7;
+  --light: #ffc1df;
+  --purple: #c28bff;
+  --bg: #100817;
+  --glass: rgba(255,255,255,.055);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-}
-
-:root {
-  --pink: #ff83bd;
-  --purple: #c68bff;
-  --bg: #100817;
 }
 
 html {
@@ -24,169 +30,150 @@ html {
 }
 
 body {
-  font-family: Georgia, serif;
-  background: var(--bg);
-  color: white;
   min-height: 100vh;
   overflow-x: hidden;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
+  color: white;
+  font-family: 'Poppins', sans-serif;
   background:
-    radial-gradient(circle at 15% 20%, #852c8145, transparent 40%),
-    radial-gradient(circle at 85% 75%, #e33d8140, transparent 40%),
-    linear-gradient(145deg, #100817, #1c1027, #100817);
+    radial-gradient(ellipse at 20% 20%, #70245b55, transparent 45%),
+    radial-gradient(ellipse at 85% 75%, #7c285c55, transparent 45%),
+    linear-gradient(145deg,#100817,#21102b,#100817);
 }
 
-.stars {
+button {
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#stars {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: -1;
-  background-image:
-    radial-gradient(2px 2px at 20% 30%, #ffffff70 50%, transparent),
-    radial-gradient(2px 2px at 70% 60%, #ff9bce80 50%, transparent),
-    radial-gradient(2px 2px at 40% 80%, #ffffff60 50%, transparent),
-    radial-gradient(2px 2px at 90% 15%, #ffffff70 50%, transparent);
-  background-size: 250px 250px;
-  animation: twinkle 5s infinite alternate;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite alternate;
 }
 
 @keyframes twinkle {
-  from { opacity: .35; }
-  to { opacity: 1; }
+  from {opacity:.15; transform:scale(.7)}
+  to {opacity:1; transform:scale(1.4)}
 }
 
 .container {
-  width: min(92%, 680px);
-  margin: 45px auto;
-  padding: 35px 25px;
+  position: relative;
+  z-index: 1;
+  width: min(92%, 720px);
+  margin: 35px auto;
+  padding: 35px 28px;
   text-align: center;
-  background: rgba(35, 19, 44, .78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid #ff91cc45;
-  border-radius: 28px;
-  box-shadow: 0 0 60px #d13c9230;
-  animation: appear 1.2s ease;
+  background: rgba(35,17,43,.72);
+  backdrop-filter: blur(22px);
+  border: 1px solid #ff8ecb35;
+  border-radius: 30px;
+  box-shadow: 0 20px 90px #0005, 0 0 50px #ec56a51a;
+  animation: appear 1s ease;
 }
 
 @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from {opacity:0; transform:translateY(25px)}
+  to {opacity:1; transform:translateY(0)}
 }
 
-.top-label {
-  color: #e9b0e7;
-  font-size: 12px;
+.tag {
+  font-size: 10px;
   letter-spacing: 4px;
+  color: #e9b4db;
   text-transform: uppercase;
 }
 
-.rose {
-  font-size: 75px;
-  margin: 18px 0;
-  filter: drop-shadow(0 0 15px #ff6dbb);
-  animation: float 3s ease-in-out infinite;
+.hero-icon {
+  font-size: 85px;
+  margin: 25px 0;
+  filter: drop-shadow(0 0 20px #ff72b9);
+  animation: floating 3s ease-in-out infinite;
 }
 
-@keyframes float {
-  50% { transform: translateY(-12px) rotate(5deg); }
+@keyframes floating {
+  50% {transform:translateY(-13px) rotate(5deg)}
 }
 
 h1 {
-  font-size: clamp(30px, 7vw, 48px);
   color: var(--pink);
-  margin: 20px 0;
-  text-shadow: 0 0 20px #ff65ae65;
+  font-size: clamp(30px,7vw,53px);
+  text-shadow: 0 0 25px #ff70b555;
+}
+
+.script {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(32px,7vw,48px);
+  color: #ffb6dc;
+  margin: 15px 0;
 }
 
 h2 {
   color: var(--purple);
-  font-size: 25px;
-  margin: 30px 0 15px;
+  font-size: 23px;
+  margin: 25px 0 15px;
 }
 
 p {
-  color: #f0e0ef;
-  font-size: 17px;
-  line-height: 1.9;
-  margin: 16px 0;
+  color: #e9dce9;
+  font-size: 15px;
+  line-height: 2;
+  margin: 15px 0;
 }
 
 .highlight {
-  color: #ff9dcc;
-  font-weight: bold;
+  color: #ff9bcf;
+  font-weight: 600;
 }
 
 .divider {
-  width: 75px;
-  height: 2px;
-  margin: 28px auto;
-  background: linear-gradient(90deg, transparent, #ff80c4, transparent);
+  height: 1px;
+  width: 80%;
+  margin: 35px auto;
+  background: linear-gradient(90deg,transparent,#ff8dc8,transparent);
 }
 
-button {
-  font-family: inherit;
-  font-size: 16px;
-  border: none;
+.btn {
+  padding: 14px 27px;
   border-radius: 40px;
-  padding: 15px 27px;
+  border: 1px solid transparent;
   margin: 9px;
-  cursor: pointer;
-  transition: .3s ease;
+  color: white;
+  transition: .3s;
+  font-weight: 500;
 }
 
-button:hover {
+.btn:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 25px #ff64b655;
+  box-shadow: 0 10px 30px #ff68b755;
 }
 
-button:focus-visible {
+.btn:focus-visible,
+.gift:focus-visible {
   outline: 2px solid white;
-  outline-offset: 4px;
+  outline-offset: 5px;
 }
 
 .primary {
-  color: white;
-  background: linear-gradient(110deg, #a82c91, #f45eaa);
-  box-shadow: 0 0 22px #e84b9b50;
+  background: linear-gradient(110deg,#a82b91,#f45eaa);
+  box-shadow: 0 5px 25px #ed4b9b40;
 }
 
 .secondary {
-  color: white;
-  background: #392544;
-  border: 1px solid #c17ac8;
+  background: #493052;
+  border-color: #bb80ca;
 }
 
-.gift-box {
-  font-size: 75px;
-  margin: 20px;
-  cursor: pointer;
-  display: inline-block;
-  transition: .4s;
-}
-
-.gift-box:hover {
-  transform: scale(1.15) rotate(-8deg);
-}
-
-.gift-message {
-  padding: 20px;
-  margin: 15px 0;
-  background: #ffffff0c;
-  border: 1px solid #ff9dcc55;
-  border-radius: 18px;
+.section {
+  padding: 15px 0;
   animation: appear .8s ease;
 }
 
@@ -194,30 +181,66 @@ button:focus-visible {
   display: none !important;
 }
 
-.section {
-  padding: 10px 0;
+.gift {
+  display: inline-block;
+  font-size: 85px;
+  cursor: pointer;
+  margin: 25px;
+  transition: .4s;
+  animation: floating 3s infinite;
 }
 
-.response {
-  margin-top: 30px;
-  padding: 20px;
-  border-radius: 20px;
-  background: #ff91cc12;
-  border: 1px solid #ff91cc50;
+.gift:hover {
+  transform: scale(1.15) rotate(-10deg);
+}
+
+.gift-card {
+  padding: 25px 15px;
+  background: var(--glass);
+  border: 1px solid #ff8ac755;
+  border-radius: 25px;
+  margin: 20px 0;
   animation: appear .8s ease;
 }
 
-footer {
-  margin-top: 40px;
-  color: #bd9cbd;
-  font-size: 13px;
+.bracelet {
+  font-size: 65px;
+  margin: 15px;
+  filter: drop-shadow(0 0 15px #ff9acb);
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.memory {
+  min-height: 130px;
+  border: 1px solid #ff9dcc44;
+  border-radius: 17px;
+  background: linear-gradient(140deg,#f45eaa25,#9b65d525);
+  display: grid;
+  place-items: center;
+  padding: 15px;
+  color: #ffd3e8;
+}
+
+.response {
+  background: #ff8acb13;
+  border: 1px solid #ff9dcc55;
+  padding: 23px;
+  margin-top: 25px;
+  border-radius: 22px;
+  animation: appear .6s ease;
 }
 
 .heart {
   position: fixed;
   bottom: -40px;
+  z-index: 5;
   pointer-events: none;
-  z-index: 10;
   animation: rise 6s linear forwards;
 }
 
@@ -228,32 +251,42 @@ footer {
   }
 }
 
-#proposal {
-  animation: appear 1s ease;
+.music-btn {
+  position: fixed;
+  right: 17px;
+  top: 17px;
+  z-index: 10;
+  background: #ffffff18;
+  border: 1px solid #ff9dcc66;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
 }
 
-@media(max-width: 480px) {
+footer {
+  margin-top: 40px;
+  font-size: 12px;
+  color: #c6a7c6;
+}
+
+@media(max-width:500px) {
   .container {
-    margin: 20px auto;
     padding: 28px 17px;
+    margin: 65px auto 20px;
   }
 
-  p {
-    font-size: 16px;
-  }
-
-  button {
-    width: 90%;
-    margin: 8px auto;
-  }
+  p {font-size:14px}
+  .btn {width:90%; margin:7px auto}
+  .memory-grid {gap:8px}
 }
 
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    scroll-behavior:auto !important;
+    transition-duration:.01ms !important;
   }
 }
 </style>
@@ -261,264 +294,371 @@ footer {
 
 <body>
 
-<div class="stars"></div>
+<div id="stars"></div>
+
+<button class="music-btn" id="musicBtn"
+onclick="toggleMusic()">🎵 Music: OFF</button>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
 
 <main class="container">
 
-  <div class="top-label">A little surprise for someone special</div>
+  <div class="tag">A little universe made for you</div>
 
-  <div class="rose">🌹</div>
+  <div class="hero-icon">🌹</div>
 
-  <h1>Hey, Lota Akter Hashi! ❤️</h1>
+  <h1>Hey, Lota Akter Hashi!</h1>
+
+  <div class="script">My Favourite Pagli ❤️</div>
 
   <p>
-    I don't know how to put everything into words...
-    but today, I wanted to make something
-    special just for you.
+    Out of billions of people in this world,
+    somehow you became someone incredibly
+    special to me.
   </p>
 
   <p class="highlight">
-    My Favourite Pagli 💗
+    And today, this little corner of the internet
+    belongs entirely to you. 💗
   </p>
 
   <div class="divider"></div>
 
+  <h2>Are You Ready, My Pagli? 🥺</h2>
+
   <p>
-    So, are you ready for a little surprise?
+    I have something special waiting for you.
+    Just open your little surprise.
   </p>
 
-  <button class="primary" onclick="startProposal()">
-    Open Your Surprise 💌
+  <button class="btn primary" onclick="start()">
+    Open My Heart 💌
   </button>
 
-  <section id="proposal" class="hidden">
+  <section id="content" class="hidden">
 
     <div class="divider"></div>
 
-    <div class="section">
-      <div class="rose">💗</div>
+    <!-- MESSAGE -->
 
-      <h2>A Little Message From My Heart</h2>
+    <section class="section">
+      <div class="hero-icon">💗</div>
+
+      <h2>A Letter From My Heart</h2>
 
       <p>
-        You know what?
-        Sometimes someone enters your life
-        and slowly becomes a reason behind
-        your happiness.
+        I don't know when it happened,
+        but somewhere along the way,
+        your smile became one of my favourite things.
       </p>
 
       <p>
-        And somehow, that person became you.
+        Your little craziness, your childish behaviour,
+        your cute anger, and your beautiful smile...
+        they all make you YOU.
+      </p>
+
+      <p class="script">
+        You are my favourite kind of happiness.
       </p>
 
       <p>
-        Your smile, your cute little habits,
-        your craziness, your childish moments,
-        and the way you are...
-        everything makes you special.
+        I don't need you to be perfect.
+        I just want you to always be yourself.
+        My adorable Pagli. ❤️
+      </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ROSE -->
+
+    <section class="section">
+      <div class="hero-icon">🌹</div>
+
+      <h2>A Thousand Roses For You</h2>
+
+      <p>
+        If every rose represented a reason
+        why you are special, one garden
+        wouldn't be enough.
       </p>
 
       <p class="highlight">
-        You don't have to be perfect.
-        Just be yourself, my Pagli. ❤️
+        So here's one virtual rose,
+        with a thousand unspoken feelings. 🌹
       </p>
-    </div>
+    </section>
 
     <div class="divider"></div>
 
-    <div class="section">
-      <div class="rose">🌹</div>
+    <!-- MEMORIES -->
 
-      <h2>A Rose Just For You</h2>
-
-      <p>
-        If I could, I would give you a rose every
-        single day.
-      </p>
+    <section class="section">
+      <h2>Our Little Memory Corner 📸</h2>
 
       <p>
-        Not because roses are beautiful,
-        but because they remind me of
-        someone beautiful.
+        Some moments deserve to be remembered forever.
       </p>
-    </div>
+
+      <div class="memory-grid">
+        <div class="memory">💗<br>Our Little Moments</div>
+        <div class="memory">🌸<br>Your Beautiful Smile</div>
+        <div class="memory">✨<br>Sweet Memories</div>
+        <div class="memory">💕<br>More To Come</div>
+      </div>
+
+      <p>
+        Replace these boxes with your favourite
+        pictures together whenever you want.
+      </p>
+    </section>
 
     <div class="divider"></div>
 
-    <div class="section">
-      <h2>A Little Gift For My Pagli 🎁</h2>
+    <!-- GIFT -->
+
+    <section class="section">
+      <h2>A Little Gift For You 🎁</h2>
 
       <p>
-        There's a little surprise waiting for you.
-        Tap the gift to open it!
+        There's something waiting for my Pagli.
+        Tap the gift!
       </p>
 
-      <div class="gift-box"
-           role="button"
-           tabindex="0"
-           aria-label="Open your gift"
-           onclick="openGift()"
-           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGift();}">
+      <div class="gift"
+        role="button"
+        tabindex="0"
+        aria-label="Open gift"
+        onclick="openGift()"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGift()}">
         🎁
       </div>
 
-      <div id="giftMessage" class="gift-message hidden">
-        <div style="font-size:65px">🎀</div>
+      <div id="gift" class="gift-card hidden">
 
-        <h2>A Bracelet For You!</h2>
+        <div class="bracelet">📿</div>
+
+        <h2>A Bracelet Just For You!</h2>
 
         <p>
-          Imagine a beautiful bracelet on your wrist.
-          A tiny gift, but with a big feeling behind it.
+          Imagine a beautiful little bracelet
+          on your wrist.
+        </p>
+
+        <p>
+          It may be a tiny gift,
+          but the feelings behind it are endless.
         </p>
 
         <p class="highlight">
-          Every time you see it,
-          remember that you are special. 💗
+          Whenever you look at it,
+          remember how special you are. ❤️
         </p>
+
       </div>
-    </div>
+    </section>
 
     <div class="divider"></div>
 
-    <div class="section">
-      <div class="rose">🥺❤️</div>
+    <!-- PROPOSAL -->
 
-      <h2>And Now, My Pagli...</h2>
+    <section class="section">
+
+      <div class="hero-icon">🥺❤️</div>
+
+      <h2>One Last Question, Pagli...</h2>
 
       <p>
-        I don't know what the future holds,
-        but I know that I would love to
-        create beautiful memories with you.
+        I cannot promise a perfect world,
+        but I would love to create beautiful
+        moments with you.
       </p>
 
       <p>
-        I want to make you smile,
-        listen to your silly stories,
-        support you when things get difficult,
+        I want to listen to your stories,
+        laugh at your silly jokes,
+        support your dreams,
         respect your feelings,
-        and make you feel appreciated.
+        and see you happy.
       </p>
 
-      <h2 class="highlight">
-        So, Can I Be Someone Special In Your Life?
-      </h2>
+      <div class="divider"></div>
+
+      <h1 class="script">
+        Will You Let Me Be Someone Special In Your Life?
+      </h1>
 
       <p>
-        No pressure. No force.
-        Just a little question from my heart.
+        No pressure. No expectations.
+        Just an honest question from my heart.
       </p>
 
-      <button class="primary" onclick="answerYes()">
-        Yes, I'd Love To! ❤️
+      <button class="btn primary" onclick="yes()">
+        Yes, Of Course! ❤️
       </button>
 
-      <button class="secondary" onclick="answerMaybe()">
-        Let Me Think, Paglu 😊
+      <button class="btn secondary" onclick="maybe()">
+        Let Me Think, Paglu 🥺
       </button>
 
-      <div id="response" class="response hidden" aria-live="polite">
-        <div class="rose">💗</div>
+      <div id="response" class="response hidden"
+        aria-live="polite">
+        <div class="hero-icon">💗</div>
         <h2 id="responseTitle"></h2>
-        <p id="responseMessage"></p>
+        <p id="responseText"></p>
       </div>
 
-    </div>
+    </section>
 
   </section>
 
   <footer>
-    Made with endless love, just for you. ❤️
+    Crafted with love, just for you. ❤️
     <br><br>
-    One little website, a thousand feelings. 🌙
+    One little website. Endless feelings. 🌙
   </footer>
 
 </main>
 
 <script>
 
-let giftOpened = false;
+// CREATE STARS
 
-function startProposal() {
-  const proposal = document.getElementById("proposal");
+const starContainer = document.getElementById("stars");
 
-  proposal.classList.remove("hidden");
+for(let i=0;i<90;i++){
+  const star=document.createElement("div");
+  star.className="star";
 
-  document.querySelector(".container").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  const size=Math.random()*3+1;
+
+  star.style.width=size+"px";
+  star.style.height=size+"px";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.animationDelay=Math.random()*4+"s";
+
+  starContainer.appendChild(star);
 }
 
-function openGift() {
-  const gift = document.getElementById("giftMessage");
+// OPEN SURPRISE
 
-  gift.classList.remove("hidden");
+function start(){
+  document.getElementById("content").classList.remove("hidden");
 
-  if (!giftOpened) {
-    giftOpened = true;
-    createHearts(12);
+  document.getElementById("content").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
+  hearts(12);
+}
+
+// OPEN GIFT
+
+let opened=false;
+
+function openGift(){
+
+  document.getElementById("gift").classList.remove("hidden");
+
+  if(!opened){
+    opened=true;
+    hearts(25);
   }
 
-  gift.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
+  document.getElementById("gift").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
   });
 }
 
-function answerYes() {
+// ANSWER
+
+function yes(){
 
   showResponse(
-    "You Just Made My Day! ❤️",
-    "Thank you, my Pagli! 🥺❤️ I hope we create countless beautiful memories, share endless smiles, and make every little moment special. Here's to something beautiful! 🌹"
+    "YOU JUST MADE MY DAY! ❤️",
+    "Thank you, my Pagli! 🥺 I hope we create countless beautiful memories, share endless smiles, and make every little moment special. Here's to something beautiful! 🌹"
   );
 
-  createHearts(35);
+  hearts(45);
 }
 
-function answerMaybe() {
+function maybe(){
 
   showResponse(
-    "Take Your Time, Pagli 💜",
-    "It's completely okay. I don't want you to feel pressured. Your feelings matter to me, and I'll respect whatever you decide. Take all the time you need. ❤️"
+    "Take Your Time, My Pagli 💜",
+    "It's completely okay. I never want you to feel pressured. Your feelings matter, and I will respect whatever you decide. Take your time. ❤️"
   );
+
 }
 
-function showResponse(title, message) {
+function showResponse(title,message){
 
-  const response = document.getElementById("response");
+  const box=document.getElementById("response");
 
-  document.getElementById("responseTitle").textContent = title;
-  document.getElementById("responseMessage").textContent = message;
+  document.getElementById("responseTitle").textContent=title;
+  document.getElementById("responseText").textContent=message;
 
-  response.classList.remove("hidden");
+  box.classList.remove("hidden");
 
-  response.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
+  box.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
   });
 }
 
-function createHearts(amount) {
+// FLOATING HEARTS
 
-  const symbols = ["❤️", "💗", "💜", "💕", "🌹"];
+function hearts(amount){
 
-  for (let i = 0; i < amount; i++) {
+  const symbols=["❤️","💗","💜","💕","🌹","✨"];
 
-    const heart = document.createElement("div");
+  for(let i=0;i<amount;i++){
 
-    heart.className = "heart";
+    const heart=document.createElement("div");
 
-    heart.textContent =
-      symbols[Math.floor(Math.random() * symbols.length)];
+    heart.className="heart";
+    heart.textContent=symbols[Math.floor(Math.random()*symbols.length)];
 
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (18 + Math.random() * 20) + "px";
-    heart.style.animationDelay = Math.random() * 2 + "s";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(18+Math.random()*22)+"px";
+    heart.style.animationDelay=Math.random()*2+"s";
 
     document.body.appendChild(heart);
 
-    setTimeout(() => heart.remove(), 8500);
+    setTimeout(()=>heart.remove(),8500);
+  }
+}
+
+// MUSIC
+
+let playing=false;
+
+function toggleMusic(){
+
+  const audio=document.getElementById("music");
+  const btn=document.getElementById("musicBtn");
+
+  if(!playing){
+
+    audio.play().then(()=>{
+      playing=true;
+      btn.textContent="🎵 Music: ON";
+    }).catch(()=>{
+      btn.textContent="⚠️ Add music.mp3";
+    });
+
+  }else{
+
+    audio.pause();
+    playing=false;
+    btn.textContent="🎵 Music: OFF";
+
   }
 }
 
