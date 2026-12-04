@@ -8,13 +8,15 @@
 
 <title>For My Pagli ❤️</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+<style>
 :root {
-  --pink: #ff78b7;
-  --light: #ffc1df;
-  --purple: #c28bff;
+  --pink: #ff72b6;
+  --light: #ffc2df;
+  --purple: #bd91ff;
   --bg: #100817;
   --glass: rgba(255,255,255,.055);
 }
@@ -35,15 +37,19 @@ body {
   color: white;
   font-family: 'Poppins', sans-serif;
   background:
-    radial-gradient(ellipse at 20% 20%, #70245b55, transparent 45%),
-    radial-gradient(ellipse at 85% 75%, #7c285c55, transparent 45%),
+    radial-gradient(circle at 20% 20%, #79235b45, transparent 40%),
+    radial-gradient(circle at 85% 80%, #7439a345, transparent 40%),
     linear-gradient(145deg,#100817,#21102b,#100817);
 }
 
 button {
-  font: inherit;
+  font-family: inherit;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 5px;
 }
 
 #stars {
@@ -61,41 +67,63 @@ button {
 }
 
 @keyframes twinkle {
-  from {opacity:.15; transform:scale(.7)}
-  to {opacity:1; transform:scale(1.4)}
+  from {opacity:.15;transform:scale(.7)}
+  to {opacity:1;transform:scale(1.4)}
+}
+
+.music-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 20;
+  background: #ffffff15;
+  border: 1px solid #ff9dcc55;
+  backdrop-filter: blur(15px);
+  color: white;
+  padding: 11px 17px;
+  border-radius: 30px;
+  font-size: 12px;
 }
 
 .container {
   position: relative;
-  z-index: 1;
-  width: min(92%, 720px);
-  margin: 35px auto;
-  padding: 35px 28px;
+  z-index: 2;
+  width: min(92%,760px);
+  margin: 65px auto 30px;
+  padding: 40px 30px;
   text-align: center;
   background: rgba(35,17,43,.72);
-  backdrop-filter: blur(22px);
+  backdrop-filter: blur(25px);
   border: 1px solid #ff8ecb35;
   border-radius: 30px;
-  box-shadow: 0 20px 90px #0005, 0 0 50px #ec56a51a;
+  box-shadow: 0 20px 90px #0006,0 0 50px #ec56a51a;
   animation: appear 1s ease;
 }
 
 @keyframes appear {
-  from {opacity:0; transform:translateY(25px)}
-  to {opacity:1; transform:translateY(0)}
+  from {opacity:0;transform:translateY(25px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
 .tag {
   font-size: 10px;
-  letter-spacing: 4px;
+  letter-spacing: 5px;
   color: #e9b4db;
   text-transform: uppercase;
 }
 
+.hero {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
 .hero-icon {
-  font-size: 85px;
+  font-size: 90px;
   margin: 25px 0;
-  filter: drop-shadow(0 0 20px #ff72b9);
+  filter: drop-shadow(0 0 25px #ff72b9);
   animation: floating 3s ease-in-out infinite;
 }
 
@@ -105,13 +133,13 @@ button {
 
 h1 {
   color: var(--pink);
-  font-size: clamp(30px,7vw,53px);
+  font-size: clamp(30px,7vw,52px);
   text-shadow: 0 0 25px #ff70b555;
 }
 
 .script {
-  font-family: 'Dancing Script', cursive;
-  font-size: clamp(32px,7vw,48px);
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(38px,8vw,65px);
   color: #ffb6dc;
   margin: 15px 0;
 }
@@ -124,7 +152,7 @@ h2 {
 
 p {
   color: #e9dce9;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 2;
   margin: 15px 0;
 }
@@ -142,13 +170,14 @@ p {
 }
 
 .btn {
-  padding: 14px 27px;
+  padding: 14px 28px;
   border-radius: 40px;
   border: 1px solid transparent;
   margin: 9px;
   color: white;
   transition: .3s;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .btn:hover {
@@ -156,15 +185,8 @@ p {
   box-shadow: 0 10px 30px #ff68b755;
 }
 
-.btn:focus-visible,
-.gift:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 5px;
-}
-
 .primary {
   background: linear-gradient(110deg,#a82b91,#f45eaa);
-  box-shadow: 0 5px 25px #ed4b9b40;
 }
 
 .secondary {
@@ -172,22 +194,108 @@ p {
   border-color: #bb80ca;
 }
 
-.section {
-  padding: 15px 0;
-  animation: appear .8s ease;
-}
-
 .hidden {
   display: none !important;
 }
 
+.section {
+  padding: 20px 0;
+  animation: appear .8s ease;
+}
+
+.envelope {
+  width: 155px;
+  height: 110px;
+  margin: 30px auto;
+  position: relative;
+  background: linear-gradient(145deg,#ff8cbd,#a43e9b);
+  border-radius: 8px;
+  box-shadow: 0 0 45px #ff6ca977;
+  display: grid;
+  place-items: center;
+  font-size: 45px;
+  cursor: pointer;
+  animation: floating 3s infinite;
+  transition: .4s;
+}
+
+.envelope:hover {
+  transform: scale(1.1);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff20;
+  clip-path: polygon(0 0,100% 0,50% 55%);
+}
+
+.letter-box {
+  background: linear-gradient(140deg,#ffffff0c,#ff7db51a);
+  border: 1px solid #ff9dcc55;
+  border-radius: 22px;
+  padding: 28px 22px;
+  margin-top: 25px;
+  text-align: left;
+  line-height: 2;
+}
+
+.letter-box .signature {
+  font-family: 'Great Vibes', cursive;
+  color: #ff9bcf;
+  font-size: 35px;
+  text-align: right;
+  margin-top: 20px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.photo {
+  height: 185px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid #ff9dcc55;
+  background: linear-gradient(145deg,#f45eaa35,#9b65d555);
+  display: grid;
+  place-items: center;
+  transition: .4s;
+}
+
+.photo:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px #ff68b733;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo span {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(transparent,#100817dc);
+  color: #fff;
+  font-size: 12px;
+}
+
 .gift {
   display: inline-block;
-  font-size: 85px;
-  cursor: pointer;
+  font-size: 95px;
   margin: 25px;
-  transition: .4s;
+  cursor: pointer;
   animation: floating 3s infinite;
+  transition: .3s;
 }
 
 .gift:hover {
@@ -195,7 +303,7 @@ p {
 }
 
 .gift-card {
-  padding: 25px 15px;
+  padding: 28px 20px;
   background: var(--glass);
   border: 1px solid #ff8ac755;
   border-radius: 25px;
@@ -204,33 +312,15 @@ p {
 }
 
 .bracelet {
-  font-size: 65px;
+  font-size: 75px;
   margin: 15px;
   filter: drop-shadow(0 0 15px #ff9acb);
-}
-
-.memory-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.memory {
-  min-height: 130px;
-  border: 1px solid #ff9dcc44;
-  border-radius: 17px;
-  background: linear-gradient(140deg,#f45eaa25,#9b65d525);
-  display: grid;
-  place-items: center;
-  padding: 15px;
-  color: #ffd3e8;
 }
 
 .response {
   background: #ff8acb13;
   border: 1px solid #ff9dcc55;
-  padding: 23px;
+  padding: 25px;
   margin-top: 25px;
   border-radius: 22px;
   animation: appear .6s ease;
@@ -239,7 +329,7 @@ p {
 .heart {
   position: fixed;
   bottom: -40px;
-  z-index: 5;
+  z-index: 10;
   pointer-events: none;
   animation: rise 6s linear forwards;
 }
@@ -251,34 +341,34 @@ p {
   }
 }
 
-.music-btn {
-  position: fixed;
-  right: 17px;
-  top: 17px;
-  z-index: 10;
-  background: #ffffff18;
-  border: 1px solid #ff9dcc66;
-  color: white;
-  padding: 11px 16px;
-  border-radius: 30px;
-  backdrop-filter: blur(10px);
-}
-
 footer {
   margin-top: 40px;
-  font-size: 12px;
+  font-size: 11px;
   color: #c6a7c6;
 }
 
-@media(max-width:500px) {
+@media(max-width:550px) {
   .container {
-    padding: 28px 17px;
-    margin: 65px auto 20px;
+    padding: 30px 17px;
+    margin-top: 75px;
   }
 
-  p {font-size:14px}
-  .btn {width:90%; margin:7px auto}
-  .memory-grid {gap:8px}
+  .gallery {
+    gap: 9px;
+  }
+
+  .photo {
+    height: 140px;
+  }
+
+  .btn {
+    width: 90%;
+    margin: 7px auto;
+  }
+
+  p {
+    font-size: 13px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -296,8 +386,9 @@ footer {
 
 <div id="stars"></div>
 
-<button class="music-btn" id="musicBtn"
-onclick="toggleMusic()">🎵 Music: OFF</button>
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+🎵 Music: OFF
+</button>
 
 <audio id="music" loop>
   <source src="music.mp3" type="audio/mpeg">
@@ -305,70 +396,64 @@ onclick="toggleMusic()">🎵 Music: OFF</button>
 
 <main class="container">
 
-  <div class="tag">A little universe made for you</div>
+  <!-- OPENING -->
 
-  <div class="hero-icon">🌹</div>
+  <section class="hero">
 
-  <h1>Hey, Lota Akter Hashi!</h1>
+    <div class="tag">A LITTLE UNIVERSE MADE FOR YOU</div>
 
-  <div class="script">My Favourite Pagli ❤️</div>
+    <div class="hero-icon">🌹</div>
 
-  <p>
-    Out of billions of people in this world,
-    somehow you became someone incredibly
-    special to me.
-  </p>
+    <h1>Hey, Lota Akter Hashi!</h1>
 
-  <p class="highlight">
-    And today, this little corner of the internet
-    belongs entirely to you. 💗
-  </p>
+    <div class="script">My Favourite Pagli ❤️</div>
 
-  <div class="divider"></div>
+    <p>
+      Out of billions of people in this world,
+      somehow you became someone incredibly
+      special to me.
+    </p>
 
-  <h2>Are You Ready, My Pagli? 🥺</h2>
+    <p class="highlight">
+      Today, this little universe belongs entirely to you. 💗
+    </p>
 
-  <p>
-    I have something special waiting for you.
-    Just open your little surprise.
-  </p>
+    <div class="envelope" onclick="start()" role="button"
+      tabindex="0" aria-label="Open your surprise"
+      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();start()}">
+      💌
+    </div>
 
-  <button class="btn primary" onclick="start()">
-    Open My Heart 💌
-  </button>
+    <p>Tap the letter, my Pagli 🥺</p>
+
+    <button class="btn primary" onclick="start()">
+      Open My Heart ❤️
+    </button>
+
+  </section>
+
+  <!-- MAIN CONTENT -->
 
   <section id="content" class="hidden">
 
     <div class="divider"></div>
 
-    <!-- MESSAGE -->
+    <!-- LETTER -->
 
     <section class="section">
+
       <div class="hero-icon">💗</div>
 
       <h2>A Letter From My Heart</h2>
 
-      <p>
-        I don't know when it happened,
-        but somewhere along the way,
-        your smile became one of my favourite things.
-      </p>
+      <div class="letter-box">
+        <p id="typedMessage"></p>
 
-      <p>
-        Your little craziness, your childish behaviour,
-        your cute anger, and your beautiful smile...
-        they all make you YOU.
-      </p>
+        <div class="signature">
+          Forever with love ❤️
+        </div>
+      </div>
 
-      <p class="script">
-        You are my favourite kind of happiness.
-      </p>
-
-      <p>
-        I don't need you to be perfect.
-        I just want you to always be yourself.
-        My adorable Pagli. ❤️
-      </p>
     </section>
 
     <div class="divider"></div>
@@ -376,6 +461,7 @@ onclick="toggleMusic()">🎵 Music: OFF</button>
     <!-- ROSE -->
 
     <section class="section">
+
       <div class="hero-icon">🌹</div>
 
       <h2>A Thousand Roses For You</h2>
@@ -390,6 +476,11 @@ onclick="toggleMusic()">🎵 Music: OFF</button>
         So here's one virtual rose,
         with a thousand unspoken feelings. 🌹
       </p>
+
+      <button class="btn secondary" onclick="hearts(20)">
+        Send Me Some Roses 🌹
+      </button>
+
     </section>
 
     <div class="divider"></div>
@@ -397,23 +488,48 @@ onclick="toggleMusic()">🎵 Music: OFF</button>
     <!-- MEMORIES -->
 
     <section class="section">
+
       <h2>Our Little Memory Corner 📸</h2>
 
       <p>
         Some moments deserve to be remembered forever.
       </p>
 
-      <div class="memory-grid">
-        <div class="memory">💗<br>Our Little Moments</div>
-        <div class="memory">🌸<br>Your Beautiful Smile</div>
-        <div class="memory">✨<br>Sweet Memories</div>
-        <div class="memory">💕<br>More To Come</div>
+      <div class="gallery">
+
+        <!-- Replace these images with your own -->
+
+        <div class="photo">
+          <img src="photo1.jpg" alt="Our special memory"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span style="display:none">💗 Our Little Moments</span>
+        </div>
+
+        <div class="photo">
+          <img src="photo2.jpg" alt="Beautiful smile"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span style="display:none">🌸 Your Beautiful Smile</span>
+        </div>
+
+        <div class="photo">
+          <img src="photo3.jpg" alt="Sweet memory"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span style="display:none">✨ Sweet Memories</span>
+        </div>
+
+        <div class="photo">
+          <img src="photo4.jpg" alt="Future memories"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span style="display:none">💕 More To Come</span>
+        </div>
+
       </div>
 
-      <p>
-        Replace these boxes with your favourite
-        pictures together whenever you want.
+      <p class="highlight">
+        Every picture tells a story, and I hope
+        ours never stops. ❤️
       </p>
+
     </section>
 
     <div class="divider"></div>
@@ -421,6 +537,7 @@ onclick="toggleMusic()">🎵 Music: OFF</button>
     <!-- GIFT -->
 
     <section class="section">
+
       <h2>A Little Gift For You 🎁</h2>
 
       <p>
@@ -458,12 +575,15 @@ onclick="toggleMusic()">🎵 Music: OFF</button>
           remember how special you are. ❤️
         </p>
 
+        <div class="script">Made with love, Pagli! 💗</div>
+
       </div>
+
     </section>
 
     <div class="divider"></div>
 
-    <!-- PROPOSAL -->
+    <!-- FINAL QUESTION -->
 
     <section class="section">
 
@@ -504,11 +624,14 @@ onclick="toggleMusic()">🎵 Music: OFF</button>
         Let Me Think, Paglu 🥺
       </button>
 
-      <div id="response" class="response hidden"
-        aria-live="polite">
+      <div id="response" class="response hidden" aria-live="polite">
+
         <div class="hero-icon">💗</div>
+
         <h2 id="responseTitle"></h2>
+
         <p id="responseText"></p>
+
       </div>
 
     </section>
@@ -519,17 +642,20 @@ onclick="toggleMusic()">🎵 Music: OFF</button>
     Crafted with love, just for you. ❤️
     <br><br>
     One little website. Endless feelings. 🌙
+    <br>
+    Made especially for Lota Akter Hashi.
   </footer>
 
 </main>
 
 <script>
 
-// CREATE STARS
+// STARS
 
 const starContainer = document.getElementById("stars");
 
-for(let i=0;i<90;i++){
+for(let i=0;i<100;i++){
+
   const star=document.createElement("div");
   star.className="star";
 
@@ -542,22 +668,71 @@ for(let i=0;i<90;i++){
   star.style.animationDelay=Math.random()*4+"s";
 
   starContainer.appendChild(star);
+
 }
 
-// OPEN SURPRISE
+// OPEN WEBSITE
+
+let started=false;
+
+const message = `I don't know when it happened, but somewhere along the way, your smile became one of my favourite things.
+
+Your little craziness, your childish behaviour, your cute anger, and your beautiful smile... they all make you YOU.
+
+I don't need you to be perfect. I just want you to always be yourself.
+
+You are my favourite kind of happiness, my adorable Pagli. ❤️`;
 
 function start(){
-  document.getElementById("content").classList.remove("hidden");
 
-  document.getElementById("content").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+  const content=document.getElementById("content");
 
-  hearts(12);
+  content.classList.remove("hidden");
+
+  if(!started){
+    started=true;
+    typeMessage();
+    hearts(15);
+  }
+
+  setTimeout(()=>{
+    content.scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+  },100);
+
 }
 
-// OPEN GIFT
+// TYPING ANIMATION
+
+function typeMessage(){
+
+  const element=document.getElementById("typedMessage");
+
+  let index=0;
+
+  element.textContent="";
+
+  function type(){
+
+    if(index<message.length){
+
+      element.textContent+=message.charAt(index);
+
+      index++;
+
+      setTimeout(type,30);
+
+    }
+
+  }
+
+  type();
+
+}
+
+// GIFT
 
 let opened=false;
 
@@ -567,16 +742,17 @@ function openGift(){
 
   if(!opened){
     opened=true;
-    hearts(25);
+    hearts(30);
   }
 
   document.getElementById("gift").scrollIntoView({
     behavior:"smooth",
     block:"center"
   });
+
 }
 
-// ANSWER
+// RESPONSES
 
 function yes(){
 
@@ -585,7 +761,8 @@ function yes(){
     "Thank you, my Pagli! 🥺 I hope we create countless beautiful memories, share endless smiles, and make every little moment special. Here's to something beautiful! 🌹"
   );
 
-  hearts(45);
+  hearts(55);
+
 }
 
 function maybe(){
@@ -610,6 +787,7 @@ function showResponse(title,message){
     behavior:"smooth",
     block:"center"
   });
+
 }
 
 // FLOATING HEARTS
@@ -623,43 +801,59 @@ function hearts(amount){
     const heart=document.createElement("div");
 
     heart.className="heart";
-    heart.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+
+    heart.textContent=symbols[
+      Math.floor(Math.random()*symbols.length)
+    ];
 
     heart.style.left=Math.random()*100+"vw";
+
     heart.style.fontSize=(18+Math.random()*22)+"px";
+
     heart.style.animationDelay=Math.random()*2+"s";
 
     document.body.appendChild(heart);
 
     setTimeout(()=>heart.remove(),8500);
+
   }
+
 }
 
 // MUSIC
 
 let playing=false;
 
-function toggleMusic(){
+async function toggleMusic(){
 
   const audio=document.getElementById("music");
   const btn=document.getElementById("musicBtn");
 
   if(!playing){
 
-    audio.play().then(()=>{
+    try{
+
+      await audio.play();
+
       playing=true;
       btn.textContent="🎵 Music: ON";
-    }).catch(()=>{
-      btn.textContent="⚠️ Add music.mp3";
-    });
+
+    }catch(error){
+
+      btn.textContent="⚠️ Check music.mp3";
+
+    }
 
   }else{
 
     audio.pause();
+
     playing=false;
+
     btn.textContent="🎵 Music: OFF";
 
   }
+
 }
 
 </script>
